@@ -1,7 +1,13 @@
-import google.generativeai as genai
+import os
 
-# PASTE YOUR KEY HERE
-GOOGLE_API_KEY = "Your Api key"
+import google.generativeai as genai
+from dotenv import load_dotenv
+
+# Reads GOOGLE_API_KEY from the environment or a local .env file (see .env.example).
+load_dotenv()
+GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
+if not GOOGLE_API_KEY:
+    raise SystemExit("GOOGLE_API_KEY is not set. Add it to a .env file (see .env.example).")
 
 genai.configure(api_key=GOOGLE_API_KEY)
 

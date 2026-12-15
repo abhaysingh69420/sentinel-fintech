@@ -102,11 +102,15 @@ ollama pull llama3.2
 ```
 
 ### Step 4: Configuration
-Open `app.py` and input your Google API Key.
-```python
-# app.py - Line 10
-GOOGLE_API_KEY = "AIzaSy_YOUR_ACTUAL_KEY_HERE"
+Copy the example env file and put your Google API Key in it. `.env` is git-ignored, so the key never ends up in the repository.
+```bash
+cp .env.example .env
+# then edit .env:
+# GOOGLE_API_KEY=your-gemini-api-key-here
 ```
+You can also export `GOOGLE_API_KEY` as an environment variable instead.
+
+> ⚠️ Never paste the key into `app.py` or any other tracked file.
 
 ### Step 5: Launch Sentinel
 ```bash

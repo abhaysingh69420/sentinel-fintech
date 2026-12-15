@@ -3,3 +3,4 @@ ollama
 sentence-transformers
 google-generativeai
 torch
+python-dotenv
