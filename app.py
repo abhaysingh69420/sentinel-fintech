@@ -1,24 +1,26 @@
 import pandas as pd
 import streamlit as st
 import json
+import os
 import time
 import ollama
 import google.generativeai as genai
+from dotenv import load_dotenv
 from router import PrivacyRouter
 
 # --- CONFIGURATION ---
-# PASTE YOUR KEY HERE (Keep your existing key!)
-GOOGLE_API_KEY = "Api key" 
+# The Gemini key comes from the GOOGLE_API_KEY environment variable or a local
+# .env file (git-ignored). Never hardcode it here.
+load_dotenv()
+GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 
 # Configure Gemini
-try:
+if GOOGLE_API_KEY:
     genai.configure(api_key=GOOGLE_API_KEY)
-except:
-    pass # Handle gracefully in UI
 
 # --- PAGE CONFIG ---
 st.set_page_config(
-    page_title="Sentinle | Privacy-First Fintech",
+    page_title="Sentinel | Privacy-First Fintech",
     page_icon="🛡️",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -174,6 +176,10 @@ if prompt := st.chat_input("Ask about transactions, balances, or general topics.
         with st.chat_message("assistant", avatar="☁️"):
             st.info(f"**Cloud Channel Active** (Confidence: {score:.2f})")
             
+            if not GOOGLE_API_KEY:
+                st.error("Cloud API Error: GOOGLE_API_KEY is not set. Add it to a .env file (see .env.example).")
+                st.stop()
+
             try:
                 # Try 2.5, fall back to 1.5 if needed
                 try:
